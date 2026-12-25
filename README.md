@@ -4,7 +4,7 @@ An Azerbaijani-language AI assistant for prepaid mobile customers. It answers qu
 
 **The language model understands and explains. Ordinary, tested code decides and pays.** The model never sees the account token and has no way to trigger a payment.
 
-Built by team **Caspian Dolphins (T17)** for *HackProp – Intelligence for a Connected World*, a hackathon held at ADA University in Baku on 19 December 2026.
+🥈 **2nd place** at *HackProp – Intelligence for a Connected World*, a hackathon held at ADA University in Baku on 19 December 2026. Built by team **Caspian Dolphins (T17)**.
 
 > Everything here is simulated: accounts, balances and payments are test data. This is a student hackathon project, not an Azercell product.
 
