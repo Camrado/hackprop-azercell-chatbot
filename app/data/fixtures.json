@@ -1,0 +1,178 @@
+[
+ {
+  "name": "standard",
+  "label": "Standart",
+  "description": "Kifayət qədər mobil balans, pulqabı boş.",
+  "seed": {
+   "tariff": "DM-05",
+   "line_status": "active",
+   "mobile_q": 1500,
+   "wallet_q": 0,
+   "roaming_active": false,
+   "packs": []
+  }
+ },
+ {
+  "name": "split",
+  "label": "Bölünmüş ödəniş",
+  "description": "Mobil balans çatmır, qalanı pulqabından.",
+  "seed": {
+   "tariff": "DM-05",
+   "line_status": "active",
+   "mobile_q": 600,
+   "wallet_q": 500,
+   "roaming_active": true,
+   "packs": []
+  }
+ },
+ {
+  "name": "exact",
+  "label": "Dəqiq 4 AZN",
+  "description": "Mobil balansda düz 4 AZN.",
+  "seed": {
+   "tariff": "DM-03",
+   "line_status": "active",
+   "mobile_q": 400,
+   "wallet_q": 300,
+   "roaming_active": true,
+   "packs": []
+  }
+ },
+ {
+  "name": "wallet",
+  "label": "Yalnız pulqabı",
+  "description": "Mobil balans sıfır, pul yalnız pulqabında.",
+  "seed": {
+   "tariff": "DM-02",
+   "line_status": "active",
+   "mobile_q": 0,
+   "wallet_q": 1200,
+   "roaming_active": true,
+   "packs": []
+  }
+ },
+ {
+  "name": "low",
+  "label": "Az vəsait",
+  "description": "Cəmi 3,99 AZN — ən ucuz paketə 1 qəpik çatmır.",
+  "seed": {
+   "tariff": "DM-04",
+   "line_status": "active",
+   "mobile_q": 175,
+   "wallet_q": 224,
+   "roaming_active": false,
+   "packs": []
+  }
+ },
+ {
+  "name": "blocked",
+  "label": "Bağlı xətt",
+  "description": "Balansda pul var, amma xətt birtərəfli bağlıdır.",
+  "seed": {
+   "tariff": "DM-05",
+   "line_status": "outgoing_blocked",
+   "mobile_q": 1500,
+   "wallet_q": 500,
+   "roaming_active": true,
+   "packs": []
+  }
+ },
+ {
+  "name": "weekly",
+  "label": "Həftəlik paket",
+  "description": "Aktiv həftəlik 2 GB paket (42% istifadə).",
+  "seed": {
+   "tariff": "DM-05",
+   "line_status": "active",
+   "mobile_q": 900,
+   "wallet_q": 0,
+   "roaming_active": true,
+   "packs": [
+    {
+     "pack_id": "NET-09",
+     "used_pct": 42,
+     "auto_renew": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "offline",
+  "label": "Rominq söndürülüb",
+  "description": "Rominq xidməti deaktivdir.",
+  "seed": {
+   "tariff": "DM-02",
+   "line_status": "active",
+   "mobile_q": 650,
+   "wallet_q": 200,
+   "roaming_active": false,
+   "packs": []
+  }
+ },
+ {
+  "name": "used94",
+  "label": "94% istifadə",
+  "description": "6 GB paketin 94%-i istifadə olunub.",
+  "seed": {
+   "tariff": "DM-04",
+   "line_status": "active",
+   "mobile_q": 1200,
+   "wallet_q": 100,
+   "roaming_active": true,
+   "packs": [
+    {
+     "pack_id": "NET-02",
+     "used_pct": 94,
+     "auto_renew": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "used95",
+  "label": "95% istifadə",
+  "description": "6 GB paketin 95%-i istifadə olunub.",
+  "seed": {
+   "tariff": "DM-04",
+   "line_status": "active",
+   "mobile_q": 1200,
+   "wallet_q": 100,
+   "roaming_active": true,
+   "packs": [
+    {
+     "pack_id": "NET-02",
+     "used_pct": 95,
+     "auto_renew": true
+    }
+   ]
+  }
+ },
+ {
+  "name": "reject_once",
+  "label": "İlk alış rədd edilir",
+  "description": "İlk aktivləşdirmə cəhdi sistem tərəfindən rədd edilir.",
+  "seed": {
+   "tariff": "DM-05",
+   "line_status": "active",
+   "mobile_q": 600,
+   "wallet_q": 500,
+   "roaming_active": true,
+   "packs": [],
+   "fault": "reject_once"
+  }
+ },
+ {
+  "name": "lost_once",
+  "label": "Cavab itir",
+  "description": "Alış baş tutur, amma cavab itir (503).",
+  "seed": {
+   "tariff": "DM-05",
+   "line_status": "active",
+   "mobile_q": 600,
+   "wallet_q": 500,
+   "roaming_active": true,
+   "packs": [],
+   "fault": "lost_once"
+  }
+ }
+]

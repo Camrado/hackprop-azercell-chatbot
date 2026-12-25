@@ -1,0 +1,14 @@
+**/.env
+**/node_modules
+**/.venv
+**/*.sqlite3*
+**/__pycache__
+**/.pytest_cache
+**/logs
+**/.DS_Store
+.git
+docs
+app/data/index
+app/data/models
+app/eval/eval_report*.json
+frontend/*.tsbuildinfo

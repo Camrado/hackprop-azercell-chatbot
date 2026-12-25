@@ -1,0 +1,7 @@
+# Container image of the hackathon kit's practice account service (for remote tests + the demo UI).
+# On Railway: second service, same repo, variable RAILWAY_DOCKERFILE_PATH=Dockerfile.practice
+FROM python:3.11-slim
+WORKDIR /svc
+COPY kit/service.py kit/accounts.json ./
+COPY deploy/practice/run.py ./
+CMD ["python", "run.py"]

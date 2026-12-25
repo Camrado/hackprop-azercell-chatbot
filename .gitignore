@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# local state: conversations, balances, logs
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+logs/
+*.log
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# generated: embedding model, search index, eval reports
+app/data/models/
+app/data/index/
+app/data/index-eval/
+app/eval/eval_report*.json
+
+# frontend
+node_modules/
+*.tsbuildinfo
+
+.DS_Store
