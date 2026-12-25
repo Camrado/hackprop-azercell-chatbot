@@ -93,27 +93,7 @@ To work on the UI, run `npm ci && npm run dev` in `frontend/` (Node.js 20.19 or 
 
 One FastAPI process serves the chat API, the React UI and the admin panel. Session state lives in SQLite. The account service is a separate system that the assistant reaches over HTTP.
 
-```mermaid
-flowchart LR
-    U[Browser<br/>React chat UI] -->|/ui/*| API
-    X[External client] -->|POST /chat| API
-    O[Operator] -->|/admin| API
-
-    subgraph APP[FastAPI app]
-        API[API shell<br/>validation, idempotency,<br/>session lock, deadline]
-        ENG[Engine<br/>deterministic decisions]
-        NLU[LLM layer<br/>understand and explain]
-        KB[Knowledge base<br/>FAISS + BM25]
-        DB[(SQLite)]
-        API --> ENG
-        API --> DB
-        ENG --> NLU
-        NLU --> KB
-    end
-
-    NLU -->|one structured call per turn| C[Claude Haiku 5.5]
-    ENG -->|GET /account<br/>POST /activate| S[Account service]
-```
+![Architecture: the customer reaches a FastAPI service with an intake layer, SQLite and a deterministic engine. The engine calls Claude Haiku for typed JSON, and only code calls the account service. Below, one message in eight steps.](docs/images/architecture.png)
 
 The UI and `POST /chat` run the same pipeline, so what you see in the browser is what an API client gets.
 
@@ -131,6 +111,10 @@ The UI and `POST /chat` run the same pipeline, so what you see in the browser is
 ## How a purchase stays safe
 
 Every purchase takes at least two turns. The first creates an exact offer. Money moves only after an explicit yes in a later turn, and only if nothing has changed.
+
+![A purchase in two messages: the offer first, then the payment after an explicit yes, with six safety layers](docs/images/payment-flow.png)
+
+This is the full life of an offer, including what happens when a payment fails:
 
 ```mermaid
 stateDiagram-v2
@@ -302,6 +286,10 @@ python eval/run.py --suite eval/scenarios_unusual.yaml --jury
 The scenario runner starts the simulated account service, plays whole conversations and checks the resulting balances and purchases, not only the text. It prints the LLM cost and stops starting new scenarios at `--max-cost` ($0.06 by default).
 
 `test_compliance.py` proves that no public test question is hardcoded. It needs the organizers' `public.json`, which isn't included here, so it is skipped unless you add that file to `kit/`.
+
+![Organizers' automatic check, from our admin panel log: 6 purchases each charged once, 0 double charges, 2.4 s median reply](docs/images/results.png)
+
+*Bar widths show how many points each criterion was worth, not our score.*
 
 Results from 19 December 2026 with Claude Haiku 5.5:
 
